@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentines Day</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body >
+    <div class="centered-div">
+        <h1 class="headings"> Will you be my Valentines</h1>
+    </div>
+    <div class="centered-div">
+        <video width = "180" height="180"  autoplay loop muted>
+            <source src="./images/Gif.mp4" type=" video/mp4"> 
+        </video>
+    </div>    
+    <div class="button-container">
+        <button class="buttonYes"> Yes </button>
+        <button class="buttonNo" id="noButton"> No </button>
+    </div>
+    <div class="centered-div">
+  <a href="https://www.instagram.com/liphawu_lethu_mama/" target="_blank">
+    THE BEST GIRLFRIEND IN THE WORLD!!!!
+  </a>
+</div>
+<script>
+  const yesButton = document.querySelector(".buttonYes");
+  const noButton = document.getElementById("noButton");
+  const video = document.querySelector("video");
+  const buttonContainer = document.querySelector(".button-container");
+
+  yesButton.addEventListener("click", () => {
+    // Change video source
+    video.src = "./images/love.mp4";
+    video.play();
+
+    // Replace buttons with a message
+    buttonContainer.innerHTML = `
+      <h2 style="color: #e91e63; font-family: Arial, sans-serif;">
+        Thank you ❤️ I love you!
+      </h2>
+    `;
+  });
+
+ // Keep your "No" button runaway effect
+  noButton.addEventListener("mouseover", () => {
+    const container = noButton.parentElement;
+    const containerWidth = container.offsetWidth + 100;
+    const containerHeight = container.offsetHeight + 100;
+
+    const newX = Math.floor(Math.random() * (containerWidth - noButton.offsetWidth));
+    const newY = Math.floor(Math.random() * (containerHeight - noButton.offsetHeight));
+
+    noButton.style.position = "absolute";
+    noButton.style.left = newX + "px";
+    noButton.style.top = newY + "px";
+  });
+</script>
+</body>
+</html>
